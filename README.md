@@ -128,4 +128,4 @@ Die Anwendung ist aus dem praktischen Bedarf eines Vereins entstanden und wird o
 
 ## Für die Zukunft
 
-Wenn beispielsweise die SEPA-Datei nicht funktioniert, nicht gleich aufgeben, sondern hier auf GitHub melden. Die Anpassung an neuere SEPA-Formate dürfte kein größeres Problem sein. Meistens geht es nur um irgendwelche kleinen, einfachen Einträge. Auf die schnelle können sich Geübte auch damit helfen, die SEPA-Datei mit einem Editor selbst zu verändern.
+Wenn beispielsweise die SEPA-Datei nicht funktioniert, nicht gleich aufgeben, sondern hier auf GitHub melden. Die Anpassung an neuere SEPA-Formate dürfte kein größeres Problem sein. Meistens geht es nur um irgendwelche kleinen, einfachen Einträge. Auf die Schnelle können sich Geübte auch damit helfen, die SEPA-Datei mit einem Editor selbst zu verändern.

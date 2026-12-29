@@ -1,4 +1,5 @@
 # CVJM-Mitgliederverwaltung
+
 Eine freie Mitgliederverwaltung für CVJM und andere kleinere Vereine auf Basis von LibreOffice Base mit eingebetteter Firebird-Datenbank.
 
 Die Anwendung entstand aus der praktischen Vereinsarbeit des CVJM Forchheim. Sie soll insbesondere ehrenamtlich geführten Vereinen ermöglichen, ihre Mitgliederdaten eigenständig zu verwalten, Mitgliedsbeiträge zu berechnen und SEPA-Lastschriften vorzubereiten – ohne kostenpflichtige Spezialsoftware und ohne Abhängigkeit von einem externen Anbieter.
@@ -36,25 +37,24 @@ Es sind zwei Varianten vorgesehen:
 4. Machen Sie sich zunächst anhand der Demo-Version mit den Formularen und Funktionen vertraut.
 5. Passen Sie für den produktiven Einsatz die vereinsbezogenen Einstellungen an.
 
-**Achtung:** Die Demo-Daten sind frei erfunden. Die Bankverbindungen sind absichtlich ungültig. Eine daraus erzeugte Lastschriftdatei darf nicht bei einer Bank eingereicht werden.
+**Achtung:** Die Demo-Daten sind frei erfunden. Die Bankdaten haben passende mathematische Prüfziffern bzw. eine plausible Zeichenstruktur, sind aber fiktiv und nicht für den Bankverkehr bestimmt. Eine daraus erzeugte Lastschriftdatei darf nicht bei einer Bank eingereicht werden.
 
 ## Anpassung an den eigenen Verein
 
-Vereinsname, Vereins-IBAN, BIC und Buchungsdatum werden im Formular zur SEPA-Erzeugung eingetragen.
+Öffnen Sie im Base-Hauptfenster unter **Tabellen** die Tabelle `Vereinsdaten`. Bearbeiten Sie ausschließlich die Spalte `Wert` der 19 vorhandenen Parameter. Speichern Sie die Änderungen und schließen und öffnen Sie das SEPA-Formular erneut. Die Vereinsdaten werden beim Laden des Formulars einmal gelesen. Eine Änderung des Basic-Codes ist nicht erforderlich.
 
-Die übrigen vereinsbezogenen Einstellungen befinden sich zentral am Anfang des Basic-Moduls. Der Code lässt sich über **Extras → Makros → Makros verwalten → Basic** öffnen.
-
-| Konstante | Bedeutung |
+| Parameter | Bedeutung |
 | --- | --- |
-| `GLAEUBIGER_ID` | SEPA-Gläubiger-Identifikationsnummer des Vereins |
-| `SEPA_UMSTELLUNG` | Datum der Umstellung früherer Lastschriftmandate auf SEPA |
+| `VEREINSNAME` | Offizieller Vereinsname |
+| `IBAN`, `BIC` | Bankverbindung des Vereins |
+| `GLAEUBIGER_ID` | Deutsche SEPA-Gläubiger-Identifikationsnummer |
+| `SEPA_UMSTELLUNG` | Datum der wirksamen Umstellung früherer Mandate (JJJJ-MM-TT) |
 | `EINZUGSTAG`, `EINZUGSMONAT` | Regelmäßiger jährlicher Einzugstermin für den Hinweis auf den nächsten Einzug |
 | `VERWENDUNGSZWECK` | Bezeichnung des Mitgliedsbeitrags |
-| `SEPA_SEQUENZ` | Lastschriftsequenz, voreingestellt auf `RCUR` |
 | `BEITRAG_1` bis `BEITRAG_6` | Jährliche Standardbeiträge in ganzen Euro |
 | `ALTERSGRENZE_2` bis `ALTERSGRENZE_6` | Mindestalter für die jeweilige Beitragsstufe |
 
-Die Gläubiger-ID und die weiteren Einstellungen müssen vor dem ersten tatsächlichen Beitragseinzug überprüft und gegebenenfalls angepasst werden.
+Die Platzhalter für die Vereinsbankdaten in der leeren Version müssen vor einem tatsächlichen Beitragseinzug ersetzt werden. Das Buchungsdatum und der Stichtag für die Altersberechnung bleiben Eingaben im SEPA-Formular. Die technische Konstante `SEPA_SEQUENZ` (RCUR) bleibt im Basic-Code.
 
 ### Beitragsordnung
 
@@ -79,7 +79,7 @@ Die drei Funktionen zur Altersberechnung, Beitragsaktualisierung und SEPA-Erzeug
 2. Stichtag festlegen und das Alter aktualisieren.
 3. Standardbeiträge aktualisieren.
 4. Sonderbeiträge, Familienbeiträge, Mitgliedsstatus und Bankverbindungen überprüfen.
-5. Vereinsdaten und Buchungsdatum im SEPA-Formular kontrollieren.
+5. Vereinsdaten in der Tabelle prüfen; nach Änderungen Formular neu öffnen. Buchungsdatum im SEPA-Formular eingeben.
 6. SEPA-Datei erzeugen und in die Banking-Anwendung importieren.
 7. Anzahl der Lastschriften, Einzelbeträge und Gesamtsumme kontrollieren, bevor der Auftrag freigegeben wird.
 
@@ -91,7 +91,7 @@ Als Mandatsreferenz dient die Mitgliedsnummer. Als Mandatsdatum wird das im Feld
 
 Abweichende oder später erteilte Mandate werden derzeit nicht gesondert verwaltet. Der Verein ist dafür verantwortlich, dass gültige Mandate vorliegen und die erzeugten Angaben mit diesen übereinstimmen.
 
-Die Anwendung erzeugt derzeit SEPA-Basislastschriften im Format `pain.008.001.02`. Die Akzeptanz dieses älteren Formats ist vor dem produktiven Einsatz mit der jeweiligen Banking-Anwendung bzw. Bank zu prüfen. Die IBAN-Prüfung der Zahlungspflichtigen prüft Länge und Prüfsumme; bei ungültigen IBANs wird gewarnt, die Dateierzeugung aber nicht grundsätzlich unterbunden. Eine gültige Prüfsumme garantiert nicht, dass ein Konto existiert.
+Die Anwendung erzeugt derzeit SEPA-Basislastschriften im Format `pain.008.001.02`. Die Akzeptanz dieses älteren Formats ist vor dem produktiven Einsatz mit der jeweiligen Banking-Anwendung bzw. Bank zu prüfen. Die Vereins-IBAN, deutsche Gläubiger-ID und BIC werden vor dem Export formal geprüft; ungültige Vereinsbankdaten verhindern die Erzeugung. Die IBAN-Prüfung der Zahlungspflichtigen prüft Länge und Prüfsumme; bei ungültigen IBANs wird gewarnt, die Dateierzeugung aber nicht grundsätzlich unterbunden. Eine gültige Prüfsumme garantiert nicht, dass ein Konto existiert.
 
 Die Anwendung übermittelt selbst keine Lastschriften an die Bank und führt keine Zahlungshistorie oder Buchhaltung.
 
@@ -103,8 +103,15 @@ Die Anwendung übermittelt selbst keine Lastschriften an die Bank und führt kei
 | `Bankverbindungen` | Kontodaten der Zahlungspflichtigen; Zuordnung über `ZahlerId` |
 | `StammdatenT` | Hilfstabelle für eine temporäre Kopie der Stammdaten vor Änderungen |
 | `MitgliederFreundeBrief` | Adressdaten für Rund- und Serienbriefe, einschließlich Personen außerhalb der Mitgliedschaft |
+| `Vereinsdaten` | 19 Vereinsparameter einschließlich Bankdaten und Beitragsordnung |
 
 `StammdatenT` ersetzt keine vollständige Datensicherung. Auch die übrigen Tabellen, Formulare, Abfragen und Makros müssen gesichert werden. Dazu sollte regelmäßig die gesamte geschlossene ODB-Datei kopiert werden.
+
+## Entwicklung und Demo-Erzeugung
+
+Die leere, anonymisierte ODB ist die Referenzversion für Änderungen an Tabellen, Abfragen, Formularen und Makros. Aus dieser kann mit `CVJM_Demo_aus_Leer.ipynb` eine neue Demo-Version erzeugt werden. Das Notebook benötigt lokal LibreOffice mit UNO und Firebird, verändert die Vorlage nicht und überschreibt keine vorhandene Zieldatei. Alle Daten werden synthetisch erzeugt.
+
+Die Basic-Module **Mitgliederverwaltung** (Anwendung) und **Entwicklungswerkzeuge** (optionaler Struktur-Export ohne Tabelleninhalte) sind getrennt. Das eigentliche Datenformular muss das Ereignis **Beim Laden** mit `SEPAFormularLaden` verbinden; optional **Beim Entladen** mit `SEPAFormularEntladen`. Nähere Einzelheiten zum Programmablauf und zur Formularänderung stehen in der technischen Dokumentation.
 
 ## Datenschutz und Weiterentwicklung
 
@@ -128,4 +135,4 @@ Die Anwendung ist aus dem praktischen Bedarf eines Vereins entstanden und wird o
 
 ## Für die Zukunft
 
-Wenn beispielsweise die SEPA-Datei nicht funktioniert, nicht gleich aufgeben, sondern hier auf GitHub melden. Die Anpassung an neuere SEPA-Formate dürfte kein größeres Problem sein. Meistens geht es nur um irgendwelche kleinen, einfachen Einträge. Auf die Schnelle können sich Geübte auch damit helfen, die SEPA-Datei mit einem Editor selbst zu verändern.
+Wenn beispielsweise die SEPA-Datei nicht funktioniert, nicht gleich aufgeben, sondern hier auf GitHub melden. Die Anpassung an neuere SEPA-Formate dürfte kein größeres Problem sein. Meistens geht es nur um irgendwelche kleinen, einfachen Einträge. Auf die schnelle können sich Geübte auch damit helfen, die SEPA-Datei mit einem Editor selbst zu verändern.

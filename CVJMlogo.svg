@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="49.999992mm"
+   height="21.687984mm"
+   viewBox="0 0 49.999992 21.687984"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath17">
+      <path
+         d="M 0,0 H 595.276 V 841.89001 H 0 Z"
+         transform="translate(-187.6912,-587.66461)"
+         id="path17" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath20">
+      <path
+         d="M 0,0 H 595.276 V 841.89001 H 0 Z"
+         transform="translate(-116.30001,-584.40581)"
+         id="path20" />
+    </clipPath>
+  </defs>
+  <g
+     id="layer1"
+     transform="translate(-48.720869,-65.369103)">
+    <path
+       id="path13"
+       d="M 73.763868,65.369106 61.242371,87.057088 48.720878,65.369103 Z m -18.781314,3.615226 6.259823,10.842151 6.259671,-10.842151 z"
+       style="fill:#ed1443;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538" />
+    <path
+       id="path14"
+       d="m 73.763853,70.784089 -25.042984,3e-6 10e-7,5.422835 h 25.042983 z"
+       style="fill:#231f20;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538" />
+    <path
+       id="path15"
+       d="m 58.06937,74.33466 1.28254,-2.726263 0.954024,-3e-6 -1.756707,3.77426 h -0.962482 l -1.701029,-3.77426 0.920647,3e-6 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538" />
+    <path
+       id="path16"
+       d="m 0,0 h -17.383 v -4.673 h 11.742 v -9.107 c 0,-4.377 -3.379,-6.365 -6.023,-6.365 -1.827,0 -4.847,0.881 -5.928,4.606 l -4.736,-1.149 c 0.764,-3.619 4.583,-8.443 10.929,-8.443 6.639,0 11.399,4.213 11.399,13.026 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(0.15380023,0,0,-0.15380023,65.11339,71.608672)"
+       clip-path="url(#clipPath17)" />
+    <path
+       id="path18"
+       d="m 71.893765,75.39079 10e-7,-3.777334 h -0.821293 l -1.362517,1.7807 -1.36267,-1.7807 h -0.821293 v 3.777334 h 0.867586 l 10e-7,-2.431583 1.179494,1.536924 0.273917,3e-6 1.179341,-1.536927 10e-7,2.431583 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538" />
+    <path
+       id="path19"
+       d="m 0,0 c -2.599,2.678 -6.425,4.107 -10.624,4.109 -7.635,-0.004 -14.058,-4.698 -14.058,-13.106 0,-8.41 6.428,-13.106 14.058,-13.106 4.563,0 8.683,1.692 11.269,4.84 l -4.41,3.226 c -1.554,-2.003 -4.07,-3.078 -6.859,-3.078 -4.601,0 -8.476,2.908 -8.476,8.118 0,5.208 3.873,8.117 8.476,8.119 h -0.005 0.01 -0.005 c 2.577,-0.001 4.923,-0.914 6.491,-2.63 z m -10.624,4.109 c 0.003,0 0.005,0 0.008,0 h -0.016 c 0.002,0 0.005,0 0.008,0 z"
+       style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+       transform="matrix(0.15380023,0,0,-0.15380023,54.133408,72.109878)"
+       clip-path="url(#clipPath20)" />
+    <path
+       id="path21"
+       d="M 98.720861,70.784092 H 75.571156 v 5.428995 h 23.149705 z"
+       style="fill:#736e6b;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538" />
+    <text
+       id="text21"
+       xml:space="preserve"
+       x="76.773064"
+       y="74.90435"
+       style="font-size:1.8456px;stroke-width:0.1538"><tspan
+         id="tspan21"
+         style="font-variant:normal;font-weight:700;font-stretch:normal;font-size:4.46471px;font-family:'Source Sans Pro';writing-mode:lr-tb;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:0.1538"
+         x="76.773064"
+         y="74.90435">Forchheim</tspan></text>
+  </g>
+</svg>

@@ -12,7 +12,7 @@ Die Anwendung entstand aus der praktischen Vereinsarbeit des CVJM Forchheim. Sie
 - Aktualisierung der jährlichen Mitgliedsbeiträge anhand einer konfigurierbaren Altersstaffel.
 - Individuelle Sonderbeiträge, beispielsweise Familienbeiträge oder abweichende Beiträge für Erwerbstätige.
 - Erstellung einer SEPA-Lastschriftdatei im XML-Format zur Übergabe an eine Banking-Anwendung.
-- Abfragen für Mitgliederlisten, tätige Mitglieder, Adresslisten und Gäste der Jahreshauptversammlung.
+- Abfragen und druckbare Berichte für Mitgliederlisten, tätige Mitglieder, Adresslisten und Gäste der Jahreshauptversammlung; außerdem eine SEPA-Liste und eine Unterschriftenliste.
 - Zusammenstellung von Adressdaten für Rund- und Serienbriefe einschließlich des Freundeskreises des Vereins.
 - Unterscheidung von tätigen Mitgliedern und normalen Vereinsmitgliedern.
 
@@ -30,8 +30,9 @@ Es sind zwei Varianten vorgesehen:
 | --- | --- |
 | `Mitgliederverwaltung_Leer.odb` | Leere Datenbank für den eigenen Verein |
 | `Mitgliederverwaltung_Demo.odb` | Datenbank mit fiktiven Beispieldaten zum Kennenlernen und Erproben |
+| `CVJMlogo.svg` | Austauschbare Vektorgrafik für die Berichte; im selben Verzeichnis wie die ODB-Dateien ablegen |
 
-1. Laden Sie die gewünschte ODB-Datei herunter und speichern Sie sie lokal.
+1. Laden Sie die gewünschte ODB-Datei und `CVJMlogo.svg` herunter und speichern Sie beide im selben Ordner.
 2. Öffnen Sie die Datei mit LibreOffice Base.
 3. Prüfen Sie die Herkunft der Datei und den Makrocode. Erlauben Sie anschließend die Ausführung der Makros, beispielsweise über einen vertrauenswürdigen Speicherort. Eine generelle Herabsetzung der Makrosicherheit ist nicht erforderlich.
 4. Machen Sie sich zunächst anhand der Demo-Version mit den Formularen und Funktionen vertraut.
@@ -71,6 +72,14 @@ Bis zu sechs Beitragsstufen sind möglich. Eine Altersgrenze von `0` deaktiviert
 
 Die Altersstaffel berücksichtigt bei jungen Erwachsenen standardmäßig den Beitrag für Nichtverdiener. Abweichende Beiträge für Erwerbstätige und Familienbeiträge werden individuell eingetragen und durch das Feld `Sonderbeitrag` gekennzeichnet. Bei einem Familienbeitrag wird der Gesamtbetrag einem Familienmitglied zugeordnet; die übrigen über diesen Beitrag erfassten Mitglieder erhalten einen Sonderbeitrag von 0 €. Solche Einträge werden bei der automatischen Beitragsaktualisierung nicht überschrieben.
 
+### Berichte und eigenes Vereinslogo
+
+Im Bereich **Berichte** stehen druckbare Listen zur Verfügung. Für den LibreOffice Report Builder kann eine eingerichtete Java-Laufzeitumgebung (JRE) erforderlich sein.
+
+Die Berichte verwenden das Logo als externe SVG-Vektorgrafik. Ersetzen Sie die mitgelieferte Datei `CVJMlogo.svg` durch Ihr eigenes SVG-Logo. Dateiname (einschließlich Groß- und Kleinschreibung) und Speicherort neben der ODB-Datei müssen gleich bleiben. Eine Bearbeitung der Berichte, der Tabelle `Vereinsdaten` oder der Makros ist nicht erforderlich.
+
+Beim Öffnen eines Berichts kann LibreOffice nach der Freigabe bzw. Aktualisierung externer Verknüpfungen fragen. Bestätigen Sie diese bei einer vertrauenswürdigen Datei, damit das Logo angezeigt wird. Beim Kopieren, Sichern oder Verschieben der Datenbank die SVG-Datei mitnehmen. Berichte, die keine Datensätze liefern, können in der leeren Version ohne Anzeige bleiben.
+
 ## Jährlicher Beitragseinzug
 
 Die drei Funktionen zur Altersberechnung, Beitragsaktualisierung und SEPA-Erzeugung werden bewusst unabhängig voneinander ausgelöst.
@@ -109,7 +118,7 @@ Die Anwendung übermittelt selbst keine Lastschriften an die Bank und führt kei
 
 ## Entwicklung und Demo-Erzeugung
 
-Die leere, anonymisierte ODB ist die Referenzversion für Änderungen an Tabellen, Abfragen, Formularen und Makros. Aus dieser kann mit `CVJM_Demo_aus_Leer.ipynb` eine neue Demo-Version erzeugt werden. Das Notebook benötigt lokal LibreOffice mit UNO und Firebird, verändert die Vorlage nicht und überschreibt keine vorhandene Zieldatei. Alle Daten werden synthetisch erzeugt.
+Die leere, anonymisierte ODB ist die Referenzversion für Änderungen an Tabellen, Abfragen, Formularen, Berichten und Makros. Aus dieser kann mit `CVJM_Demo_aus_Leer.ipynb` eine neue Demo-Version erzeugt werden. Das Notebook benötigt lokal LibreOffice mit UNO und Firebird, verändert die Vorlage nicht und überschreibt keine vorhandene Zieldatei. Alle Daten werden synthetisch erzeugt.
 
 Die Basic-Module **Mitgliederverwaltung** (Anwendung) und **Entwicklungswerkzeuge** (optionaler Struktur-Export ohne Tabelleninhalte) sind getrennt. Das eigentliche Datenformular muss das Ereignis **Beim Laden** mit `SEPAFormularLaden` verbinden; optional **Beim Entladen** mit `SEPAFormularEntladen`. Nähere Einzelheiten zum Programmablauf und zur Formularänderung stehen in der technischen Dokumentation.
 
